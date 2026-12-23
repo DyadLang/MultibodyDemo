@@ -41,7 +41,7 @@ Two upstream changes were examined as causes of the 3.5 → 3.6 differences:
      (relocation fix), plus path-planning type and test-model changes that this demo does not
      use.
 
-   These package changes do not explain the TwoTrack difference; see "Attribution" below.
+   These package changes do not explain the TwoTrack difference; see "Attribution (cross-runs)" below.
 
 ## Results
 
@@ -76,7 +76,9 @@ rows are on the 3.6 default (rerun with the same results).
 
 These cross-runs were made before the solver choice below, when all four analyses used the
 3.6 default. To separate the two upstream changes, each version was also run with the other version's
-default solver (`analysis(alg = MultibodyDemo.ODEAlg.X())`, a diagnostic only):
+default solver (`analysis(alg = MultibodyDemo.ODEAlg.X())`, a diagnostic only).
+The TwoTrack bullet also reports two later runs: MultibodyComponents 0.3.0 on Dyad 3.6,
+and Dyad 3.5 with `optimize = OptimizationLevel.None()`.
 
 - 3.6 with `alg = Auto()` reproduces the 3.5 finals of the Pendulum, SpringDamper and
   DyadBalans2D analyses to ≤ 1e-9 (same step counts: 41, 136, 686), and 3.5 with
@@ -116,8 +118,8 @@ a warm-up, without problem construction. A switch to `Auto()` needed a clearly s
 
 On `TwoTrackModelTestAnalysis` and `DyadBalans2DAnalysis`, `Auto()` switches to its stiff
 branch during the run, so the two solvers end up doing similar work. With `Auto()`, the
-TwoTrack car still ends at `body1.r[2]` ≈ 9.62 m. The measurement script is
-`scratchpad/sc_sat_mb_la_cl/solver_choice.jl` with config `mb.jl` (not committed).
+TwoTrack car still ends at `body1.r[2]` ≈ 9.62 m. The measurement script is not included
+in this repository.
 
 ## Tests
 
