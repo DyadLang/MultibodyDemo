@@ -8,6 +8,14 @@ The demos range from a textbook single pendulum up to a feedback-controlled self
 
 ## Getting Started
 
+This demo is part of the [DyadDemos](https://github.com/DyadLang/DyadDemos) collection.
+Get it on its own with:
+
+```sh
+git clone https://github.com/DyadLang/MultibodyDemo.git
+cd MultibodyDemo
+```
+
 Use the `dyad-3.6.0` JuliaHub distribution (Julia 1.13.4) and the Dyad 3.6.0 CLI.
 See [the 3.6 validation record](docs/upgrade-3.6-validation.md) for exact results
 (the [3.5 record](docs/upgrade-3.5-validation.md) is kept for history).
@@ -22,7 +30,7 @@ julia +dyad-3.6.0 --project=. -e 'using Pkg; Pkg.test()'
 
 The JuliaHub package server requires credentials for the private Dyad libraries.
 
-Download this folder to your machine and open it in VS Code with the [Dyad extension](https://help.juliahub.com/dyad/dev/getting_started/).
+Open the cloned folder in VS Code with the [Dyad extension](https://help.juliahub.com/dyad/dev/getting_started/).
 
 The Dyad models live in `dyad/`. Each model has a paired `analysis` that runs it as a `TransientAnalysis`. Compiling the project (Dyad extension, or the build step) generates the Julia code in `generated/`, after which the analyses are callable from Julia.
 
