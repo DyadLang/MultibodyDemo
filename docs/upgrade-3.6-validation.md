@@ -93,8 +93,10 @@ and Dyad 3.5 with `optimize = OptimizationLevel.None()`.
   below epsilon), so the 3.5 model would not even run with the 3.6 default solver.
 
 The 3.6 TwoTrack result is the physically plausible one: a constant 25 N·m engine torque
-on 0.25 m wheels pushes about 100 N on roughly 660 kg of effective mass (600 kg of bodies
-plus four 1 kg·m² wheel inertias), about 0.15 m/s², or about 7.5 m in 10 s. 3.6 travels
+on 0.25 m wheels pushes about 100 N on 564 kg of effective mass in a straight-line,
+no-slip estimate (500 kg of bodies: `body` 100 kg + `body1` 300 kg + `body2` 100 kg,
+plus four 1 kg·m² wheel inertias contributing 4 × 1 / 0.25² = 64 kg), about
+0.18 m/s², or about 8.9 m from rest in 10 s. 3.6 travels
 8.6 m and ends at 6.6 rad/s wheel speed (1.7 m/s). 3.5 traveled only about 1 m. The test assertion
 (displacement > 0.1 m) passed in both, so the suite did not detect this behavioral change.
 The test now also pins `last(y) ≈ 9.6205` (atol 1e-3).
